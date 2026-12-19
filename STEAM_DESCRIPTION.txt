@@ -1,0 +1,59 @@
+[h1]Smart Liquid Cooler | 智能液冷机[/h1]
+
+[quote][b]【Powered by AI / AI 开发制作声明】[/b]
+本 Mod 的代码设计、程序实现、文档说明及封面插图均由 AI（人工智能）辅助开发制作，并经由人类作者整理与游戏内验证。特此透明告知，欢迎各位玩家放心体验并在评论区反馈任何问题或建议！[/quote]
+
+还在为每台液冷机反复搭建「液体管道温度传感器 + 自动化线 + 旁路管道桥」而烦恼？
+本 Mod 直接为原版[b]液冷机（Liquid Aquatuner）[/b]内置智能温控与无耗电直通功能，并支持在模组配置中自定义耗电量！
+
+[hr][/hr]
+[h2]核心功能[/h2]
+
+[b]1. 双温控模式自由切换（单台独立设置，支持复制设置）[/b]
+选中液冷机后，在右侧属性面板即可切换以下两种模式，并设定温度阈值/目标温度（支持 °C / °F / K）：
+[list]
+[*][b]输入监测模式（超温固定 -14°C，最接近原版游戏的模式）[/b]：输入液体高于设定温度时启动并按原版降温 14°C；不高于设定温度时[b]不启动、0 W 耗电、不产热[/b]，像普通水管一样原温直接通过。
+[*][b]输出监测模式（精准恒温输出，默认）[/b]：
+  - 输入温度 ≤ 目标温度：0 W 耗电、不产热，直接原温通过；
+  - 输入温度比目标温度高出 ≥ 14°C：受液冷机单次制冷上限约束，按原版满额降温 14°C；
+  - 输入温度比目标温度高出 < 14°C：自动调节单次降温幅度，将出口液体[b]精准稳定在目标温度[/b]（杜绝冻裂管道，自身排热量按实际温差严格守恒计算）。
+[/list]
+
+[b]2. 制冷能力严格保持原版平衡[/b]
+[list]
+[*]单次最大降温上限始终为原版 [b]14°C[/b]、流量 [b]10 kg/s[/b]，不破坏热力学平衡。
+[/list]
+
+[b]3. 游戏外模组选项自定义耗电量[/b]
+主界面点击 [b]模组 → 本 Mod 右侧「选项」[/b] 可自定义：
+[list]
+[*][b]液冷机耗电量 (W)[/b]：支持 [b]0 ~ 5000 W[/b] 自由调整（默认保持原版 1200 W；进入直通待机时始终 0 W）。
+[*][b]新建默认模式[/b] 与 [b]默认目标温度[/b]（默认：输出监测模式，20°C）。
+[/list]
+
+[hr][/hr]
+[h2]兼容性[/h2]
+[list]
+[*]兼容《缺氧》本体及所有 DLC（眼冒金星、寒霜行星、史前行星等）。
+[*]无需任何前置 Mod，不新增建筑，可随时安全加入或移出旧存档。
+[*]灵感参考 Steam 创意工坊 Smart Coolers。
+[/list]
+
+[hr][/hr]
+[h2]开源源码 / Source Code[/h2]
+本 Mod 已完全开源，欢迎查阅源码、提交 Issue 或 PR：
+[url=https://github.com/zheng-fc/ONI-SmartLiquidCooler]https://github.com/zheng-fc/ONI-SmartLiquidCooler[/url]
+
+[hr][/hr]
+[h1]English Description[/h1]
+[quote][b][Powered by AI / Code by AI][/b] This mod's code, description, and cover artwork were developed and generated with AI assistance, and tested/verified by the author. Feedback and bug reports are welcome![/quote]
+
+Upgrades the vanilla [b]Liquid Aquatuner[/b] with built-in smart temperature control and zero-power bypass — no pipe thermo sensors or bypass bridges required!
+
+[list]
+[*][b]Input Monitor Mode (Closest to vanilla gameplay)[/b]: Cools liquid by 14°C only when input temperature exceeds the set threshold; otherwise passes liquid through at 0 W power and 0 heat.
+[*][b]Output Monitor Mode (Default)[/b]: Precisely cools liquid down to the target output temperature when ΔT < 14°C (capped at vanilla 14°C max delta when ΔT ≥ 14°C, with conserved heat transfer).
+[*][b]Mod Options[/b]: Customize power consumption (0–5000 W, default 1200 W), default mode, and default target temperature via the Mod Options menu.
+[*][b]Standalone & Save-Safe[/b]: No dependencies required; safe to add/remove from existing saves.
+[*][b]Open Source[/b]: [url=https://github.com/zheng-fc/ONI-SmartLiquidCooler]GitHub Repository[/url]
+[/list]

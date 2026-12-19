@@ -1,3 +1,3 @@
 title: "Smart Liquid Cooler (智能液冷机)"
-description: "【Powered by AI / AI 开发制作】升级液冷机：支持【输入监测模式（最接近原版）】与【输出监测模式】（温差<14°C时精准恒温输出，温差≥14°C按14°C上限降温），低温无耗电直通，可自定义耗电量。源码: https://github.com/zheng-fc/ONI-SmartLiquidCooler"
+description: "[Powered by AI / AI 开发制作] Upgrades the Thermo Aquatuner with Input Monitor (closest to vanilla) & Output Monitor (precision output up to 14°C drop) modes, 0 W bypass, and configurable power. | 升级液冷机：支持输入监测（最接近原版）与输出监测（精准恒温输出，上限14°C）双模式、低温无耗电直通及自定义耗电量。Source / 源码: https://github.com/zheng-fc/ONI-SmartLiquidCooler"
 staticID: "SmartLiquidCooler"

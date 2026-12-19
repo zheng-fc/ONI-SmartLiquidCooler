@@ -1,0 +1,130 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included\n"
+"POT Version: 2.0\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_TITLE"
+msgid "Input Monitor Control"
+msgstr "输入监测温控"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_VALUE_NAME"
+msgid "Input Liquid Temperature"
+msgstr "输入液体温度"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_ABOVE_TOOLTIP"
+msgid "[Input Monitor Mode] Cools liquid by a fixed 14°C whenever input liquid temperature is above <b>{0}</b>; bypasses with 0 W power when at or below this temperature."
+msgstr "【输入监测模式】当输入液体温度高于 <b>{0}</b> 时启动制冷（固定降温 14°C）；低于或等于该温度时无耗电直接通过。"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_TITLE"
+msgid "Output Monitor Control (14°C Max)"
+msgstr "输出监测控温 (上限 14°C)"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_VALUE_NAME"
+msgid "Output Liquid Temperature"
+msgstr "输出液体温度"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_ABOVE_TOOLTIP"
+msgid "[Output Monitor Mode] Cools liquid whenever input temperature is above <b>{0}</b>:\n• ΔT ≤ 14°C: Precisely cools output liquid to target temperature <b>{0}</b>;\n• ΔT > 14°C: Cools by the full 14°C Thermo Aquatuner limit;\n• Input ≤ <b>{0}</b>: Bypasses like a normal pipe with 0 W power."
+msgstr "【输出监测模式】当输入液体温度高于 <b>{0}</b> 时启动制冷：\n• 温差 ≤ 14°C：精准将输出液体降至目标温度 <b>{0}</b>；\n• 温差 > 14°C：按液冷机制冷上限满额降温 14°C；\n• 输入温度 ≤ <b>{0}</b>：像普通水管一样无耗电直接通过。"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.BELOW_TOOLTIP"
+msgid "The Thermo Aquatuner only activates cooling when liquid is above the target temperature."
+msgstr "液冷机仅支持高于设定温度时启动制冷。"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_INPUT_LABEL"
+msgid "Input Monitor Mode (Closest to vanilla)"
+msgstr "输入监测模式（最接近原版）"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_INPUT_TOOLTIP"
+msgid "Monitors <b>input</b> liquid temperature (closest to vanilla behavior):\n• Above threshold: Activates cooling for a fixed 14°C drop;\n• At or below threshold: Bypasses directly at 0 W power."
+msgstr "监测<b>输入口</b>液体温度（最接近原版游戏的模式）：\n• 高于设定温度：启动液冷机固定降温 14°C；\n• 低于或等于设定温度：0 W 无耗电直通。"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_OUTPUT_LABEL"
+msgid "Output Monitor Mode (Precision Output)"
+msgstr "输出监测模式（精准恒温输出）"
+
+msgctxt "STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_OUTPUT_TOOLTIP"
+msgid "Regulates <b>output</b> liquid to reach the target temperature:\n• ΔT < 14°C: Automatically throttles cooling to hold output at the exact target temperature (heat transferred matches actual cooling);\n• ΔT ≥ 14°C: Cools by the maximum 14°C single-pass limit;\n• Input ≤ target: Bypasses directly at 0 W power."
+msgstr "控制<b>输出口</b>液体达到目标温度：\n• 温差 < 14°C：自动调节制冷量，将输出液体精准稳定在目标温度（按实际降温量排热）；\n• 温差 ≥ 14°C：受限于液冷机单次制冷上限，按最大 14°C 降温；\n• 输入温度 ≤ 目标温度：0 W 无耗电直通。"
+
+msgctxt "STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.ENABLE_NAME"
+msgid "Enable Smart Cooling"
+msgstr "开启智能温控"
+
+msgctxt "STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.ENABLE_TOOLTIP"
+msgid "Enables smart temperature control and zero-power bypass using the selected monitor mode (Input Monitor / Output Monitor)."
+msgstr "开启后按所选监测模式（输入监测 / 输出监测）智能控温与无耗电直通。"
+
+msgctxt "STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.DISABLE_NAME"
+msgid "Disable Smart Cooling"
+msgstr "关闭智能温控"
+
+msgctxt "STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.DISABLE_TOOLTIP"
+msgid "Disables smart control and restores vanilla behavior, always cooling all incoming liquid by 14°C."
+msgstr "关闭后，此液冷机将恢复原版行为，对所有输入液体强制降温 14°C。"
+
+msgctxt "STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.NAME"
+msgid "Smart Bypassing (≤ {0})"
+msgstr "智能直通中 (≤ {0})"
+
+msgctxt "STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.TOOLTIP"
+msgid "Input liquid temperature is not above <b>{0}</b>; liquid is bypassing like a regular pipe with 0 W power."
+msgstr "输入液体温度未高于设定温度 <b>{0}</b>，液体正像普通水管一样无耗电直接通过。"
+
+msgctxt "STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.NAME"
+msgid "Precision Output (→ {0})"
+msgstr "精准恒温输出 (→ {0})"
+
+msgctxt "STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.TOOLTIP"
+msgid "[Output Monitor Mode] Temperature difference is under 14°C; cooling is throttled to output liquid at precisely <b>{0}</b> (cooled by {1})."
+msgstr "【输出监测模式】输入液体与目标温度温差小于 14°C，已自动调节制冷幅度将输出液体精准控温至 <b>{0}</b>（本次降温 {1}）。"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_POWER"
+msgid "Power Settings"
+msgstr "电力设置"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_TEMPERATURE"
+msgid "Temperature Control Settings"
+msgstr "温控设置"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.POWER.NAME"
+msgid "Aquatuner Power Consumption (W)"
+msgstr "液冷机耗电量 (W)"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.POWER.TOOLTIP"
+msgid "Customizes power consumption while actively cooling (vanilla default: 1200 W; set to 0 for no power usage).\nPower consumption is always 0 W during Smart Bypass."
+msgstr "自定义液冷机在启动制冷时的耗电量（原版默认 1200 W，设为 0 则不耗电）。\n当输入液体未超过设定温度进入智能直通状态时，耗电始终为 0 W。"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_MODE.NAME"
+msgid "Default Mode for New Aquatuners"
+msgstr "新建液冷机默认模式"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_MODE.TOOLTIP"
+msgid "Default monitor mode assigned to newly built Thermo Aquatuners (can still be changed per building in-game)."
+msgstr "新建造的液冷机默认使用的温控监测模式（建造后仍可在游戏内单台独立切换）。"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_THRESHOLD.NAME"
+msgid "Default Target Temperature (°C)"
+msgstr "新建液冷机默认目标温度 (°C)"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_THRESHOLD.TOOLTIP"
+msgid "Default temperature threshold / target output temperature (°C) for newly built Thermo Aquatuners.\n(Can still be adjusted per building in-game)"
+msgstr "新建造的液冷机默认使用的温度阈值 / 目标输出温度（°C）。\n（建造后仍可在游戏内单台独立调整）"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.INPUT.NAME"
+msgid "Input Monitor Mode (Closest to vanilla)"
+msgstr "输入监测模式（最接近原版）"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.INPUT.TOOLTIP"
+msgid "Closest to vanilla gameplay: cools by a fixed 14°C when input temperature exceeds the threshold, otherwise bypasses with 0 W power."
+msgstr "最接近原版游戏的模式：当输入温度高于设定值时固定满额降温 14°C，否则无耗电直接通过。"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.OUTPUT.NAME"
+msgid "Output Monitor Mode"
+msgstr "输出监测模式"
+
+msgctxt "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.OUTPUT.TOOLTIP"
+msgid "Precisely cools output liquid to the target temperature when input exceeds it (up to 14°C max drop per pass), otherwise bypasses with 0 W power."
+msgstr "当输入温度高于目标温度时自动将输出温度精准降至目标温度（单次最大降温不超过 14°C），否则无耗电直接通过。"

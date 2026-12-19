@@ -1,32 +1,39 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+
 namespace SmartLiquidCooler
 {
-    public static class SmartCoolerStrings
+    public static class STRINGS
     {
+        private static bool keysRegistered;
+
         public static class UI
         {
             public static class UISIDESCREENS
             {
                 public static class SMART_LIQUID_COOLER
                 {
-                    public static LocString INPUT_MODE_TITLE = "输入监测温控";
-                    public static LocString INPUT_MODE_VALUE_NAME = "输入液体温度";
+                    public static LocString INPUT_MODE_TITLE = "Input Monitor Control";
+                    public static LocString INPUT_MODE_VALUE_NAME = "Input Liquid Temperature";
                     public static LocString INPUT_MODE_ABOVE_TOOLTIP =
-                        "【输入监测模式】当输入液体温度高于 <b>{0}</b> 时启动制冷（固定降温 14°C）；低于或等于该温度时无耗电直接通过。";
+                        "[Input Monitor Mode] Cools liquid by a fixed 14°C whenever input liquid temperature is above <b>{0}</b>; bypasses with 0 W power when at or below this temperature.";
 
-                    public static LocString OUTPUT_MODE_TITLE = "输出监测控温 (上限 14°C)";
-                    public static LocString OUTPUT_MODE_VALUE_NAME = "输出液体温度";
+                    public static LocString OUTPUT_MODE_TITLE = "Output Monitor Control (14°C Max)";
+                    public static LocString OUTPUT_MODE_VALUE_NAME = "Output Liquid Temperature";
                     public static LocString OUTPUT_MODE_ABOVE_TOOLTIP =
-                        "【输出监测模式】当输入液体温度高于 <b>{0}</b> 时启动制冷：\n• 温差 ≤ 14°C：精准将输出液体降至目标温度 <b>{0}</b>；\n• 温差 > 14°C：按液冷机制冷上限满额降温 14°C；\n• 输入温度 ≤ <b>{0}</b>：像普通水管一样无耗电直接通过。";
+                        "[Output Monitor Mode] Cools liquid whenever input temperature is above <b>{0}</b>:\n• ΔT ≤ 14°C: Precisely cools output liquid to target temperature <b>{0}</b>;\n• ΔT > 14°C: Cools by the full 14°C Thermo Aquatuner limit;\n• Input ≤ <b>{0}</b>: Bypasses like a normal pipe with 0 W power.";
 
-                    public static LocString BELOW_TOOLTIP = "液冷机仅支持高于设定温度时启动制冷。";
+                    public static LocString BELOW_TOOLTIP =
+                        "The Thermo Aquatuner only activates cooling when liquid is above the target temperature.";
 
-                    public const string OPTION_INPUT_LABEL = "输入监测模式（最接近原版）";
-                    public const string OPTION_INPUT_TOOLTIP =
-                        "监测<b>输入口</b>液体温度（最接近原版游戏的模式）：\n• 高于设定温度：启动液冷机固定降温 14°C；\n• 低于或等于设定温度：0 W 无耗电直通。";
+                    public static LocString OPTION_INPUT_LABEL = "Input Monitor Mode (Closest to vanilla)";
+                    public static LocString OPTION_INPUT_TOOLTIP =
+                        "Monitors <b>input</b> liquid temperature (closest to vanilla behavior):\n• Above threshold: Activates cooling for a fixed 14°C drop;\n• At or below threshold: Bypasses directly at 0 W power.";
 
-                    public const string OPTION_OUTPUT_LABEL = "输出监测模式（精准恒温输出）";
-                    public const string OPTION_OUTPUT_TOOLTIP =
-                        "控制<b>输出口</b>液体达到目标温度：\n• 温差 < 14°C：自动调节制冷量，将输出液体精准稳定在目标温度（按实际降温量排热）；\n• 温差 ≥ 14°C：受限于液冷机单次制冷上限，按最大 14°C 降温；\n• 输入温度 ≤ 目标温度：0 W 无耗电直通。";
+                    public static LocString OPTION_OUTPUT_LABEL = "Output Monitor Mode (Precision Output)";
+                    public static LocString OPTION_OUTPUT_TOOLTIP =
+                        "Regulates <b>output</b> liquid to reach the target temperature:\n• ΔT < 14°C: Automatically throttles cooling to hold output at the exact target temperature (heat transferred matches actual cooling);\n• ΔT ≥ 14°C: Cools by the maximum 14°C single-pass limit;\n• Input ≤ target: Bypasses directly at 0 W power.";
                 }
             }
 
@@ -34,10 +41,12 @@ namespace SmartLiquidCooler
             {
                 public static class SMART_LIQUID_COOLER
                 {
-                    public static LocString ENABLE_NAME = "开启智能温控";
-                    public static LocString ENABLE_TOOLTIP = "开启后按所选监测模式（输入监测 / 输出监测）智能控温与无耗电直通。";
-                    public static LocString DISABLE_NAME = "关闭智能温控";
-                    public static LocString DISABLE_TOOLTIP = "关闭后，此液冷机将恢复原版行为，对所有输入液体强制降温 14°C。";
+                    public static LocString ENABLE_NAME = "Enable Smart Cooling";
+                    public static LocString ENABLE_TOOLTIP =
+                        "Enables smart temperature control and zero-power bypass using the selected monitor mode (Input Monitor / Output Monitor).";
+                    public static LocString DISABLE_NAME = "Disable Smart Cooling";
+                    public static LocString DISABLE_TOOLTIP =
+                        "Disables smart control and restores vanilla behavior, always cooling all incoming liquid by 14°C.";
                 }
             }
         }
@@ -48,14 +57,117 @@ namespace SmartLiquidCooler
             {
                 public static class SMART_LIQUID_COOLER_BYPASSING
                 {
-                    public static LocString NAME = "智能直通中 (≤ {0})";
-                    public static LocString TOOLTIP = "输入液体温度未高于设定温度 <b>{0}</b>，液体正像普通水管一样无耗电直接通过。";
+                    public static LocString NAME = "Smart Bypassing (≤ {0})";
+                    public static LocString TOOLTIP =
+                        "Input liquid temperature is not above <b>{0}</b>; liquid is bypassing like a regular pipe with 0 W power.";
                 }
 
                 public static class SMART_LIQUID_COOLER_PRECISION
                 {
-                    public static LocString NAME = "精准恒温输出 (→ {0})";
-                    public static LocString TOOLTIP = "【输出监测模式】输入液体与目标温度温差小于 14°C，已自动调节制冷幅度将输出液体精准控温至 <b>{0}</b>（本次降温 {1}）。";
+                    public static LocString NAME = "Precision Output (→ {0})";
+                    public static LocString TOOLTIP =
+                        "[Output Monitor Mode] Temperature difference is under 14°C; cooling is throttled to output liquid at precisely <b>{0}</b> (cooled by {1}).";
+                }
+            }
+        }
+
+        public static class SMARTLIQUIDCOOLER
+        {
+            public static class OPTIONS
+            {
+                public static LocString CATEGORY_POWER = "Power Settings";
+                public static LocString CATEGORY_TEMPERATURE = "Temperature Control Settings";
+
+                public static class POWER
+                {
+                    public static LocString NAME = "Aquatuner Power Consumption (W)";
+                    public static LocString TOOLTIP =
+                        "Customizes power consumption while actively cooling (vanilla default: 1200 W; set to 0 for no power usage).\nPower consumption is always 0 W during Smart Bypass.";
+                }
+
+                public static class DEFAULT_MODE
+                {
+                    public static LocString NAME = "Default Mode for New Aquatuners";
+                    public static LocString TOOLTIP =
+                        "Default monitor mode assigned to newly built Thermo Aquatuners (can still be changed per building in-game).";
+                }
+
+                public static class DEFAULT_THRESHOLD
+                {
+                    public static LocString NAME = "Default Target Temperature (°C)";
+                    public static LocString TOOLTIP =
+                        "Default temperature threshold / target output temperature (°C) for newly built Thermo Aquatuners.\n(Can still be adjusted per building in-game)";
+                }
+
+                public static class MONITOR_MODE
+                {
+                    public static class INPUT
+                    {
+                        public static LocString NAME = "Input Monitor Mode (Closest to vanilla)";
+                        public static LocString TOOLTIP =
+                            "Closest to vanilla gameplay: cools by a fixed 14°C when input temperature exceeds the threshold, otherwise bypasses with 0 W power.";
+                    }
+
+                    public static class OUTPUT
+                    {
+                        public static LocString NAME = "Output Monitor Mode";
+                        public static LocString TOOLTIP =
+                            "Precisely cools output liquid to the target temperature when input exceeds it (up to 14°C max drop per pass), otherwise bypasses with 0 W power.";
+                    }
+                }
+            }
+        }
+
+        public static void RegisterAndLoadTranslations(string modDir)
+        {
+            if (!keysRegistered)
+            {
+                LocString.CreateLocStringKeys(typeof(STRINGS), "");
+                Localization.RegisterForTranslation(typeof(STRINGS));
+                keysRegistered = true;
+            }
+
+            if (string.IsNullOrEmpty(modDir))
+            {
+                return;
+            }
+
+            Localization.Locale locale = Localization.GetLocale();
+            if (locale == null)
+            {
+                return;
+            }
+
+            string translationsDir = Path.Combine(modDir, "translations");
+            string poPath = null;
+
+            if (!string.IsNullOrEmpty(locale.Code))
+            {
+                string exactPath = Path.Combine(translationsDir, locale.Code + ".po");
+                if (File.Exists(exactPath))
+                {
+                    poPath = exactPath;
+                }
+            }
+
+            if (poPath == null &&
+                (locale.Lang == Localization.Language.Chinese ||
+                 (!string.IsNullOrEmpty(locale.Code) &&
+                  locale.Code.StartsWith("zh", StringComparison.OrdinalIgnoreCase))))
+            {
+                string zhPath = Path.Combine(translationsDir, "zh.po");
+                if (File.Exists(zhPath))
+                {
+                    poPath = zhPath;
+                }
+            }
+
+            if (poPath != null)
+            {
+                Dictionary<string, string> loadedStrings = Localization.LoadStringsFile(poPath, false);
+                if (loadedStrings != null && loadedStrings.Count > 0)
+                {
+                    Localization.OverloadStrings(loadedStrings);
                 }
             }
         }

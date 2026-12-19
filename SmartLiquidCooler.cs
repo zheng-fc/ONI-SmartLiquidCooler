@@ -150,15 +150,15 @@ namespace SmartLiquidCooler
             {
                 new FewOptionSideScreen.IFewOptionSideScreen.Option(
                     InputModeTag,
-                    SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_INPUT_LABEL,
+                    STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_INPUT_LABEL,
                     new Tuple<Sprite, Color>(icon, InputModeIconColor),
-                    SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_INPUT_TOOLTIP),
+                    STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_INPUT_TOOLTIP),
 
                 new FewOptionSideScreen.IFewOptionSideScreen.Option(
                     OutputModeTag,
-                    SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_OUTPUT_LABEL,
+                    STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_OUTPUT_LABEL,
                     new Tuple<Sprite, Color>(icon, OutputModeIconColor),
-                    SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_OUTPUT_TOOLTIP)
+                    STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OPTION_OUTPUT_TOOLTIP)
             };
         }
 
@@ -229,18 +229,18 @@ namespace SmartLiquidCooler
         public float GetRangeMaxInputField() => GameUtil.GetConvertedTemperature(RangeMax, false);
 
         public LocString Title => MonitorMode == CoolerMonitorMode.OutputMonitor
-            ? SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_TITLE
-            : SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_TITLE;
+            ? STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_TITLE
+            : STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_TITLE;
 
         public LocString ThresholdValueName => MonitorMode == CoolerMonitorMode.OutputMonitor
-            ? SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_VALUE_NAME
-            : SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_VALUE_NAME;
+            ? STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_VALUE_NAME
+            : STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_VALUE_NAME;
 
         public string AboveToolTip => MonitorMode == CoolerMonitorMode.OutputMonitor
-            ? SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_ABOVE_TOOLTIP
-            : SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_ABOVE_TOOLTIP;
+            ? STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.OUTPUT_MODE_ABOVE_TOOLTIP
+            : STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.INPUT_MODE_ABOVE_TOOLTIP;
 
-        public string BelowToolTip => SmartCoolerStrings.UI.UISIDESCREENS.SMART_LIQUID_COOLER.BELOW_TOOLTIP;
+        public string BelowToolTip => STRINGS.UI.UISIDESCREENS.SMART_LIQUID_COOLER.BELOW_TOOLTIP;
         public ThresholdScreenLayoutType LayoutType => ThresholdScreenLayoutType.SliderBar;
         public int IncrementScale => 1;
         public NonLinearSlider.Range[] GetRanges => TemperatureSliderRanges;
@@ -707,12 +707,12 @@ namespace SmartLiquidCooler
         private void OnRefreshUserMenu(object data)
         {
             string buttonText = smartBypassEnabled
-                ? SmartCoolerStrings.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.DISABLE_NAME
-                : SmartCoolerStrings.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.ENABLE_NAME;
+                ? STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.DISABLE_NAME
+                : STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.ENABLE_NAME;
 
             string buttonTooltip = smartBypassEnabled
-                ? SmartCoolerStrings.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.DISABLE_TOOLTIP
-                : SmartCoolerStrings.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.ENABLE_TOOLTIP;
+                ? STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.DISABLE_TOOLTIP
+                : STRINGS.UI.USERMENUACTIONS.SMART_LIQUID_COOLER.ENABLE_TOOLTIP;
 
             Game.Instance.userMenu.AddButton(
                 gameObject,
@@ -813,10 +813,10 @@ namespace SmartLiquidCooler
                     if (data is SmartLiquidCooler cooler)
                     {
                         return string.Format(
-                            SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.NAME,
+                            STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.NAME,
                             cooler.Format(cooler.Threshold, true));
                     }
-                    return SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.NAME;
+                    return STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.NAME;
                 };
 
                 bypassStatusItem.resolveTooltipCallback = (str, data) =>
@@ -824,10 +824,10 @@ namespace SmartLiquidCooler
                     if (data is SmartLiquidCooler cooler)
                     {
                         return string.Format(
-                            SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.TOOLTIP,
+                            STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.TOOLTIP,
                             cooler.Format(cooler.Threshold, true));
                     }
-                    return SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.TOOLTIP;
+                    return STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.TOOLTIP;
                 };
             }
 
@@ -848,10 +848,10 @@ namespace SmartLiquidCooler
                     if (data is SmartLiquidCooler cooler)
                     {
                         return string.Format(
-                            SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.NAME,
+                            STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.NAME,
                             cooler.Format(cooler.Threshold, true));
                     }
-                    return SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.NAME;
+                    return STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.NAME;
                 };
 
                 precisionStatusItem.resolveTooltipCallback = (str, data) =>
@@ -859,11 +859,11 @@ namespace SmartLiquidCooler
                     if (data is SmartLiquidCooler cooler)
                     {
                         return string.Format(
-                            SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.TOOLTIP,
+                            STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.TOOLTIP,
                             cooler.Format(cooler.Threshold, true),
                             cooler.FormatRelativeDelta(cooler.lastPrecisionCoolingDrop));
                     }
-                    return SmartCoolerStrings.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.TOOLTIP;
+                    return STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.TOOLTIP;
                 };
             }
         }

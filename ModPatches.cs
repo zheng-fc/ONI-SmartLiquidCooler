@@ -1,3 +1,4 @@
+using System.IO;
 using HarmonyLib;
 using KMod;
 using PeterHan.PLib.Core;
@@ -8,15 +9,27 @@ namespace SmartLiquidCooler
 {
     public sealed class Mod : UserMod2
     {
+        internal static string ModDirectory { get; private set; }
+
         public override void OnLoad(Harmony harmony)
         {
             base.OnLoad(harmony);
 
-            PUtil.InitLibrary(false);
-            new POptions().RegisterOptions(this, typeof(SmartCoolerOptions));
+            ModDirectory = this.mod?.ContentPath ?? Path.GetDirectoryName(typeof(Mod).Assembly.Location);
 
-            LocString.CreateLocStringKeys(typeof(SmartCoolerStrings.UI), "STRINGS.");
-            LocString.CreateLocStringKeys(typeof(SmartCoolerStrings.BUILDING), "STRINGS.");
+            PUtil.InitLibrary(false);
+            STRINGS.RegisterAndLoadTranslations(ModDirectory);
+            new POptions().RegisterOptions(this, typeof(SmartCoolerOptions));
+        }
+    }
+
+    [HarmonyPatch(typeof(Localization), nameof(Localization.Initialize))]
+    internal static class Patch_Localization_Initialize
+    {
+        private static void Postfix()
+        {
+            string modDir = Mod.ModDirectory ?? Path.GetDirectoryName(typeof(Mod).Assembly.Location);
+            STRINGS.RegisterAndLoadTranslations(modDir);
         }
     }
 

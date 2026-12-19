@@ -800,7 +800,8 @@ namespace SmartLiquidCooler
             {
                 bypassStatusItem = new StatusItem(
                     id: "SMART_LIQUID_COOLER_BYPASSING",
-                    prefix: "BUILDING",
+                    name: STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.NAME,
+                    tooltip: STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_BYPASSING.TOOLTIP,
                     icon: string.Empty,
                     icon_type: StatusItem.IconType.Info,
                     notification_type: NotificationType.Neutral,
@@ -835,7 +836,8 @@ namespace SmartLiquidCooler
             {
                 precisionStatusItem = new StatusItem(
                     id: "SMART_LIQUID_COOLER_PRECISION",
-                    prefix: "BUILDING",
+                    name: STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.NAME,
+                    tooltip: STRINGS.BUILDING.STATUSITEMS.SMART_LIQUID_COOLER_PRECISION.TOOLTIP,
                     icon: string.Empty,
                     icon_type: StatusItem.IconType.Info,
                     notification_type: NotificationType.Neutral,

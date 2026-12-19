@@ -7,13 +7,13 @@ namespace SmartLiquidCooler
     public enum CoolerMonitorMode
     {
         [Option(
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.INPUT.NAME",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.INPUT.TOOLTIP")]
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.INPUT.NAME",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.INPUT.TOOLTIP")]
         InputMonitor = 0,
 
         [Option(
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.OUTPUT.NAME",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.OUTPUT.TOOLTIP")]
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.OUTPUT.NAME",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.MONITOR_MODE.OUTPUT.TOOLTIP")]
         OutputMonitor = 1
     }
 
@@ -33,25 +33,25 @@ namespace SmartLiquidCooler
         public static SmartCoolerOptions Current => current ?? Instance;
 
         [Option(
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.POWER.NAME",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.POWER.TOOLTIP",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_POWER",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.POWER.NAME",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.POWER.TOOLTIP",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_POWER",
             Format = "F0")]
         [Limit(0, 5000)]
         [JsonProperty]
         public float PowerConsumptionWatts { get; set; } = 1200f;
 
         [Option(
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_MODE.NAME",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_MODE.TOOLTIP",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_TEMPERATURE")]
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_MODE.NAME",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_MODE.TOOLTIP",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_TEMPERATURE")]
         [JsonProperty]
         public CoolerMonitorMode DefaultMonitorMode { get; set; } = CoolerMonitorMode.OutputMonitor;
 
         [Option(
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_THRESHOLD.NAME",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_THRESHOLD.TOOLTIP",
-            "STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_TEMPERATURE",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_THRESHOLD.NAME",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.DEFAULT_THRESHOLD.TOOLTIP",
+            "SmartLiquidCooler.STRINGS.SMARTLIQUIDCOOLER.OPTIONS.CATEGORY_TEMPERATURE",
             Format = "F1")]
         [Limit(-270, 500)]
         [JsonProperty]

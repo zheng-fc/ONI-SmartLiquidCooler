@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
+using UnityEngine;
 
 namespace SmartLiquidCooler
 {
@@ -123,7 +125,6 @@ namespace SmartLiquidCooler
             if (!keysRegistered)
             {
                 LocString.CreateLocStringKeys(typeof(STRINGS), "");
-                Localization.RegisterForTranslation(typeof(STRINGS));
                 keysRegistered = true;
             }
 
@@ -168,7 +169,43 @@ namespace SmartLiquidCooler
                 if (loadedStrings != null && loadedStrings.Count > 0)
                 {
                     Localization.OverloadStrings(loadedStrings);
+                    foreach (KeyValuePair<string, string> pair in loadedStrings)
+                    {
+                        if (!string.IsNullOrEmpty(pair.Key) && pair.Value != null)
+                        {
+                            Strings.Add(pair.Key, pair.Value);
+                        }
+                    }
+
+                    ApplyTranslationsToLocStringFields(typeof(STRINGS), loadedStrings);
+                    Debug.Log($"[SmartLiquidCooler] Loaded {loadedStrings.Count} translations from {poPath}");
                 }
+            }
+        }
+
+        private static void ApplyTranslationsToLocStringFields(Type type, Dictionary<string, string> loadedStrings)
+        {
+            FieldInfo[] fields = type.GetFields(BindingFlags.Public | BindingFlags.Static);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                FieldInfo field = fields[i];
+                if (field.FieldType != typeof(LocString))
+                {
+                    continue;
+                }
+
+                if (field.GetValue(null) is LocString loc &&
+                    !string.IsNullOrEmpty(loc.key.String) &&
+                    loadedStrings.TryGetValue(loc.key.String, out string translated))
+                {
+                    field.SetValue(null, new LocString(translated, loc.key.String));
+                }
+            }
+
+            Type[] nestedTypes = type.GetNestedTypes(BindingFlags.Public);
+            for (int i = 0; i < nestedTypes.Length; i++)
+            {
+                ApplyTranslationsToLocStringFields(nestedTypes[i], loadedStrings);
             }
         }
     }
